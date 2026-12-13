@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+  />
+  <title>Tam Ortadan Böl (50/50)</title>
+  <meta
+    name="description"
+    content="Tek çizgiyle şekli tam %50-%50 bölebilir misin? Skorumu geç!"
+  />
+  <meta property="og:title" content="Tam Ortadan Böl (50/50)" />
+  <meta
+    property="og:description"
+    content="Tek çizgiyle şekli tam %50-%50 bölebilir misin? Skorumu geç!"
+  />
+  <meta property="og:image" content="./icon-512.png" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Tam Ortadan Böl (50/50)" />
+  <meta
+    name="twitter:description"
+    content="Tek çizgiyle şekli tam %50-%50 bölebilir misin? Skorumu geç!"
+  />
+  <meta name="twitter:image" content="./icon-512.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#090e1a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta
+    name="apple-mobile-web-app-status-bar-style"
+    content="black-translucent"
+  />
+  <meta name="apple-mobile-web-app-title" content="50/50 Böl" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23090e1a'/%3E%3Cpolygon points='10,32 30,12 30,52' fill='%235eead4'/%3E%3Cpolygon points='54,32 34,12 34,52' fill='%2314b8a6'/%3E%3C/svg%3E"
+  />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="hud">
+      <div class="hud-left">
+        <span id="round-label" class="round-pill">Tur 1/5</span>
+        <div id="progress-dots" class="progress-dots" aria-label="Tur ilerlemesi">
+          <span class="dot active"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <span id="target-badge" class="target-pill hidden"></span>
+        <button
+          id="mute-btn"
+          class="icon-btn"
+          type="button"
+          aria-label="Sesi aç veya kapat"
+          title="Sesi aç / kapat"
+        >
+          <svg id="icon-sound-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="icon-sound-off" class="hidden" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div id="instruction" class="instruction-bar" role="status" aria-live="polite">
+      Tek çizgiyle tam %50 - %50 böl
+    </div>
+
+    <main id="stage" class="stage">
+      <canvas id="game-canvas"></canvas>
+      <div id="perfect-banner" class="perfect-banner hidden">MÜKEMMEL!</div>
+    </main>
+
+    <footer id="action-bar" class="action-bar is-hidden">
+      <button id="next-btn" class="btn-primary" type="button">
+        Sonraki Şekil →
+      </button>
+    </footer>
+  </div>
+
+  <div id="results-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="results-title">
+    <div class="results-card">
+      <p class="results-eyebrow">5 Tur Tamamlandı</p>
+      <h1 id="results-title" class="results-score">%0.0</h1>
+      <p class="results-subtitle">Ortalama Doğruluk</p>
+
+      <div id="target-result" class="target-result hidden"></div>
+
+      <ul id="rounds-breakdown" class="rounds-breakdown"></ul>
+
+      <div class="results-actions">
+        <button id="share-btn" class="btn-primary" type="button">
+          Arkadaşına Meydan Oku
+        </button>
+        <button id="new-game-btn" class="btn-secondary" type="button">
+          Yeni Oyun
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite">
+    Kopyalandı!
+  </div>
+
+  <script type="module" src="./game.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "Tam Ortadan Böl (50/50)",
+  "short_name": "50/50 Böl",
+  "description": "Tek çizgiyle şekilleri tam %50 - %50 ikiye böl!",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090e1a",
+  "theme_color": "#090e1a",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
