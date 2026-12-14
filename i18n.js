@@ -7,7 +7,7 @@ export const LANG_STORAGE_KEY = 'split50_lang';
 
 export const TRANSLATIONS = {
   tr: {
-    appTitle: 'Tam Ortadan Böl (50/50)',
+    appTitle: 'Fiftio (50/50)',
     modeDaily: 'Günlük',
     modeFree: 'Serbest',
     modeEndless: 'Sonsuz',
@@ -60,12 +60,12 @@ export const TRANSLATIONS = {
     toastPngDownloaded: 'PNG Kartı İndirildi!',
     toastPngShared: 'Kart paylaşıldı!',
     shareDailyText:
-      'Tam Ortadan Böl (50/50) • Günlük {date}\nOrtalama: %{avg} | Seri: 🔥 {streak}\n{emojis}\nSen de oyna:\n{url}',
+      'Fiftio (50/50) • Günlük {date}\nOrtalama: %{avg} | Seri: 🔥 {streak}\n{emojis}\nSen de oyna:\n{url}',
     shareFreeText:
-      'Tam Ortadan Böl (50/50)\nOrtalama: %{avg}\n{emojis}\nAynı 5 şekli sen böl:\n{url}',
+      'Fiftio (50/50)\nOrtalama: %{avg}\n{emojis}\nAynı 5 şekli sen böl:\n{url}',
     shareEndlessText:
-      'Tam Ortadan Böl (50/50) • Sonsuz Mod\nSkor: {score} ({rounds} tur, Ort. %{avg})\n{emojis}\nSen de dene:\n{url}',
-    cardTitle: 'TAM ORTADAN BÖL',
+      'Fiftio (50/50) • Sonsuz Mod\nSkor: {score} ({rounds} tur, Ort. %{avg})\n{emojis}\nSen de dene:\n{url}',
+    cardTitle: 'FIFTIO',
     cardSubtitle: '50 / 50 KESİM MEYDAN OKUMASI',
     cardModeDaily: 'GÜNLÜK • {date}',
     cardModeFree: 'SERBEST • {seed}',
@@ -74,11 +74,11 @@ export const TRANSLATIONS = {
     cardAvgLabel: 'ORTALAMA DOĞRULUK',
     cardEndlessLabel: 'TOPLAM SKOR • ORT. %{avg}',
     cardRoundPrefix: 'TUR {n}',
-    cardWatermark: 'keremkrc.github.io/tam-ortadan-bol',
+    cardWatermark: 'fiftio.pages.dev',
     cardCta: 'Tek çizgiyle tam %50-%50 bölebilir misin?',
   },
   en: {
-    appTitle: 'Split 50/50',
+    appTitle: 'Fiftio (50/50)',
     modeDaily: 'Daily',
     modeFree: 'Free',
     modeEndless: 'Endless',
@@ -131,12 +131,12 @@ export const TRANSLATIONS = {
     toastPngDownloaded: 'PNG Card Downloaded!',
     toastPngShared: 'Card shared!',
     shareDailyText:
-      'Split 50/50 • Daily {date}\nAverage: {avg}% | Streak: 🔥 {streak}\n{emojis}\nPlay today:\n{url}',
+      'Fiftio (50/50) • Daily {date}\nAverage: {avg}% | Streak: 🔥 {streak}\n{emojis}\nPlay today:\n{url}',
     shareFreeText:
-      'Split 50/50\nAverage: {avg}%\n{emojis}\nTry the exact same 5 shapes:\n{url}',
+      'Fiftio (50/50)\nAverage: {avg}%\n{emojis}\nTry the exact same 5 shapes:\n{url}',
     shareEndlessText:
-      'Split 50/50 • Endless Mode\nScore: {score} ({rounds} rounds, Avg {avg}%)\n{emojis}\nBeat my run:\n{url}',
-    cardTitle: 'SPLIT 50/50',
+      'Fiftio (50/50) • Endless Mode\nScore: {score} ({rounds} rounds, Avg {avg}%)\n{emojis}\nBeat my run:\n{url}',
+    cardTitle: 'FIFTIO',
     cardSubtitle: 'ONE-LINE PRECISION CHALLENGE',
     cardModeDaily: 'DAILY • {date}',
     cardModeFree: 'FREE • {seed}',
@@ -145,7 +145,7 @@ export const TRANSLATIONS = {
     cardAvgLabel: 'AVERAGE ACCURACY',
     cardEndlessLabel: 'TOTAL SCORE • AVG {avg}%',
     cardRoundPrefix: 'ROUND {n}',
-    cardWatermark: 'keremkrc.github.io/tam-ortadan-bol',
+    cardWatermark: 'fiftio.pages.dev',
     cardCta: 'Can you slice an exact 50%-50% split?',
   },
 };

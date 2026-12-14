@@ -1292,7 +1292,7 @@ async function handleSharePngCard() {
 
   const { text } = buildSharePayload();
   const outcome = await shareOrDownloadCard(cardCanvas, {
-    filename: `split50-${suffix}.png`,
+    filename: `fiftio-${suffix}.png`,
     title: t(state.lang, 'appTitle'),
     text,
   });
