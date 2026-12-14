@@ -1,10 +1,13 @@
-const CACHE_NAME = 'tam-ortadan-bol-v2';
+const CACHE_NAME = 'tam-ortadan-bol-v3';
 const ASSETS = [
   './',
   './index.html',
   './style.css',
   './geometry.js',
   './audio.js',
+  './i18n.js',
+  './modes.js',
+  './share-card.js',
   './game.js',
   './manifest.json',
   './icon-192.png',

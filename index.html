@@ -53,10 +53,24 @@
           <span class="dot"></span>
           <span class="dot"></span>
         </div>
+        <div id="endless-hud" class="endless-hud hidden">
+          <span id="endless-score-pill" class="hud-chip">Skor: 0.0</span>
+          <span id="endless-best-pill" class="hud-chip muted">Rekor: 0.0</span>
+          <span id="combo-badge" class="combo-badge hidden">x2 KOMBO</span>
+        </div>
       </div>
 
       <div class="hud-right">
+        <span id="streak-badge" class="streak-pill hidden">🔥 0</span>
         <span id="target-badge" class="target-pill hidden"></span>
+        <button
+          id="lang-btn"
+          class="lang-btn"
+          type="button"
+          title="Dili değiştir (TR / EN)"
+        >
+          TR
+        </button>
         <button
           id="mute-btn"
           class="icon-btn"
@@ -78,6 +92,12 @@
       </div>
     </header>
 
+    <nav id="mode-tabs" class="mode-tabs" aria-label="Oyun modları">
+      <button class="mode-tab active" type="button" data-mode="daily">Günlük</button>
+      <button class="mode-tab" type="button" data-mode="free">Serbest</button>
+      <button class="mode-tab" type="button" data-mode="endless">Sonsuz</button>
+    </nav>
+
     <div id="instruction" class="instruction-bar" role="status" aria-live="polite">
       Tek çizgiyle tam %50 - %50 böl
     </div>
@@ -85,6 +105,50 @@
     <main id="stage" class="stage">
       <canvas id="game-canvas"></canvas>
       <div id="perfect-banner" class="perfect-banner hidden">MÜKEMMEL!</div>
+
+      <section id="daily-lock-panel" class="daily-lock-panel hidden" aria-live="polite">
+        <div class="lock-card">
+          <p id="daily-lock-date" class="lock-eyebrow">2026-12-14</p>
+          <h2 id="daily-lock-title" class="lock-title">Bugünün Günlük Turunu Tamamladın!</h2>
+
+          <div class="lock-stats">
+            <div class="lock-stat">
+              <span id="daily-lock-score-label" class="lock-stat-label">Bugünkü Ortalama</span>
+              <strong id="daily-lock-score" class="lock-stat-value">%0.0</strong>
+            </div>
+            <div class="lock-stat">
+              <span id="daily-lock-streak-label" class="lock-stat-label">Güncel Seri</span>
+              <strong id="daily-lock-streak" class="lock-stat-value">🔥 1</strong>
+            </div>
+            <div class="lock-stat">
+              <span id="daily-lock-best-label" class="lock-stat-label">En İyi Seri</span>
+              <strong id="daily-lock-best" class="lock-stat-value">1</strong>
+            </div>
+          </div>
+
+          <div class="lock-countdown-box">
+            <span id="daily-lock-countdown-label" class="lock-countdown-label">Sonraki Günlük</span>
+            <strong id="daily-lock-countdown" class="lock-countdown-time">00:00:00</strong>
+          </div>
+
+          <div class="lock-actions">
+            <button id="lock-share-png-btn" class="btn-accent" type="button">
+              Hikaye Kartı (PNG)
+            </button>
+            <button id="lock-share-btn" class="btn-primary" type="button">
+              Sonucu Paylaş
+            </button>
+            <div class="lock-switch-row">
+              <button id="lock-play-free-btn" class="btn-secondary" type="button">
+                Serbest Oyna
+              </button>
+              <button id="lock-play-endless-btn" class="btn-secondary" type="button">
+                Sonsuz Oyna
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer id="action-bar" class="action-bar is-hidden">
@@ -96,15 +160,19 @@
 
   <div id="results-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="results-title">
     <div class="results-card">
-      <p class="results-eyebrow">5 Tur Tamamlandı</p>
+      <p id="results-eyebrow" class="results-eyebrow">5 Tur Tamamlandı</p>
       <h1 id="results-title" class="results-score">%0.0</h1>
-      <p class="results-subtitle">Ortalama Doğruluk</p>
+      <p id="results-subtitle" class="results-subtitle">Ortalama Doğruluk</p>
 
       <div id="target-result" class="target-result hidden"></div>
+      <div id="results-extra" class="results-extra hidden"></div>
 
       <ul id="rounds-breakdown" class="rounds-breakdown"></ul>
 
       <div class="results-actions">
+        <button id="share-png-btn" class="btn-accent" type="button">
+          Hikaye Kartı (PNG)
+        </button>
         <button id="share-btn" class="btn-primary" type="button">
           Arkadaşına Meydan Oku
         </button>

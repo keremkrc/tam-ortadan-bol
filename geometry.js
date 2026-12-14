@@ -249,6 +249,72 @@ function findInteriorLabelPosition(poly) {
   return bestPt;
 }
 
+function buildPolygonWithSpec(rng, spec, skewStrength) {
+  const n = spec.minV + Math.floor(rng() * (spec.maxV - spec.minV + 1));
+
+  // Generate positive angular deltas summing to 2*PI so angles are strictly increasing
+  const rawDeltas = [];
+  let deltaSum = 0;
+  for (let i = 0; i < n; i++) {
+    const d = 1 + (rng() - 0.5) * 2 * spec.jitter;
+    rawDeltas.push(Math.max(0.28, d));
+    deltaSum += rawDeltas[rawDeltas.length - 1];
+  }
+
+  const baseRotation = rng() * Math.PI * 2;
+  let angle = baseRotation;
+  const pts = [];
+
+  // Directional skew for stronger asymmetry
+  const skewAngle = rng() * Math.PI * 2;
+
+  for (let i = 0; i < n; i++) {
+    let r;
+    if (rng() < spec.notchChance) {
+      // Concave indent
+      r = spec.minR + rng() * (0.58 - spec.minR);
+    } else {
+      r = 0.62 + rng() * (spec.maxR - 0.62);
+    }
+    const directionalFactor = 1 + skewStrength * Math.cos(angle - skewAngle);
+    r *= directionalFactor;
+
+    pts.push({
+      x: Math.cos(angle) * r,
+      y: Math.sin(angle) * r,
+    });
+
+    angle += (rawDeltas[i] / deltaSum) * Math.PI * 2;
+  }
+
+  // Ensure CCW orientation
+  if (polygonSignedArea(pts) < 0) {
+    pts.reverse();
+  }
+
+  // Normalize bounding box to center (0, 0) and max dimension 1.64 ([-0.82, 0.82])
+  let minX = Infinity;
+  let minY = Infinity;
+  let maxX = -Infinity;
+  let maxY = -Infinity;
+  for (const p of pts) {
+    if (p.x < minX) minX = p.x;
+    if (p.y < minY) minY = p.y;
+    if (p.x > maxX) maxX = p.x;
+    if (p.y > maxY) maxY = p.y;
+  }
+
+  const cx = (minX + maxX) * 0.5;
+  const cy = (minY + maxY) * 0.5;
+  const span = Math.max(maxX - minX, maxY - minY) || 1;
+  const scale = 1.64 / span;
+
+  return pts.map((p) => ({
+    x: (p.x - cx) * scale,
+    y: (p.y - cy) * scale,
+  }));
+}
+
 /**
  * Generates 5 deterministic asymmetric polygons in normalized [-0.82, 0.82] coordinates.
  * Strictly increasing polar angles guarantee zero self-intersections.
@@ -270,72 +336,11 @@ export function generateShapes(seed) {
   const shapes = [];
 
   for (let roundIdx = 0; roundIdx < 5; roundIdx++) {
-    const spec = specs[roundIdx];
-    const n =
-      spec.minV + Math.floor(rng() * (spec.maxV - spec.minV + 1));
-
-    // Generate positive angular deltas summing to 2*PI so angles are strictly increasing
-    const rawDeltas = [];
-    let deltaSum = 0;
-    for (let i = 0; i < n; i++) {
-      const d = 1 + (rng() - 0.5) * 2 * spec.jitter;
-      rawDeltas.push(Math.max(0.28, d));
-      deltaSum += rawDeltas[rawDeltas.length - 1];
-    }
-
-    const baseRotation = rng() * Math.PI * 2;
-    let angle = baseRotation;
-    const pts = [];
-
-    // Also apply slight directional skew per round for stronger asymmetry
-    const skewAngle = rng() * Math.PI * 2;
-    const skewStrength = 0.12 + roundIdx * 0.04;
-
-    for (let i = 0; i < n; i++) {
-      let r;
-      if (rng() < spec.notchChance) {
-        // Concave indent
-        r = spec.minR + rng() * (0.58 - spec.minR);
-      } else {
-        r = 0.62 + rng() * (spec.maxR - 0.62);
-      }
-      const directionalFactor = 1 + skewStrength * Math.cos(angle - skewAngle);
-      r *= directionalFactor;
-
-      pts.push({
-        x: Math.cos(angle) * r,
-        y: Math.sin(angle) * r,
-      });
-
-      angle += (rawDeltas[i] / deltaSum) * Math.PI * 2;
-    }
-
-    // Ensure CCW orientation
-    if (polygonSignedArea(pts) < 0) {
-      pts.reverse();
-    }
-
-    // Normalize bounding box to center (0, 0) and max dimension 1.64 ([-0.82, 0.82])
-    let minX = Infinity;
-    let minY = Infinity;
-    let maxX = -Infinity;
-    let maxY = -Infinity;
-    for (const p of pts) {
-      if (p.x < minX) minX = p.x;
-      if (p.y < minY) minY = p.y;
-      if (p.x > maxX) maxX = p.x;
-      if (p.y > maxY) maxY = p.y;
-    }
-
-    const cx = (minX + maxX) * 0.5;
-    const cy = (minY + maxY) * 0.5;
-    const span = Math.max(maxX - minX, maxY - minY) || 1;
-    const scale = 1.64 / span;
-
-    const normalized = pts.map((p) => ({
-      x: (p.x - cx) * scale,
-      y: (p.y - cy) * scale,
-    }));
+    const normalized = buildPolygonWithSpec(
+      rng,
+      specs[roundIdx],
+      0.12 + roundIdx * 0.04
+    );
 
     shapes.push({
       round: roundIdx + 1,
@@ -345,6 +350,37 @@ export function generateShapes(seed) {
   }
 
   return shapes;
+}
+
+/**
+ * Generates a single progressive Endless-mode polygon for a 0-based roundIndex.
+ * Irregularity scales smoothly from mild (round 0) up to highly concave/spiky shapes.
+ * @param {string} seed
+ * @param {number} roundIndex
+ * @returns {{ round: number, points: {x: number, y: number}[], theme: object }}
+ */
+export function generateEndlessShape(seed, roundIndex) {
+  const idx = Math.max(0, Math.floor(roundIndex));
+  const rng = mulberry32(hashSeed(`${seed}_E_${idx}`));
+  const progress = Math.min(1, idx / 18);
+
+  const minV = 5 + Math.floor(progress * 5); // 5 -> 10
+  const maxV = 6 + Math.floor(progress * 7); // 6 -> 13
+  const spec = {
+    minV,
+    maxV,
+    minR: 0.58 - progress * 0.38, // 0.58 -> 0.20
+    maxR: 1.0,
+    jitter: 0.22 + progress * 0.32, // 0.22 -> 0.54
+    notchChance: 0.15 + progress * 0.47, // 0.15 -> 0.62
+  };
+  const skewStrength = 0.12 + progress * 0.22; // 0.12 -> 0.34
+
+  return {
+    round: idx + 1,
+    points: buildPolygonWithSpec(rng, spec, skewStrength),
+    theme: ROUND_THEMES[idx % ROUND_THEMES.length],
+  };
 }
 
 /**
